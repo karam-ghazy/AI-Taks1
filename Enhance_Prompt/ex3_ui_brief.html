@@ -1,0 +1,911 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تسجيل الدخول</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #0c1321;
+  --surface: #141f31;
+  --field: #101b2c;
+  --border: #30415b;
+  --text: #f4f7fc;
+  --muted: #a5b2c6;
+  --primary: #6d8cff;
+  --danger: #ff7885;
+  --success: #54d6a2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  font-family: 'Tajawal', sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 50% -15%, #243b62, transparent 52%),
+    var(--bg);
+}
+
+button, input {
+  font: inherit;
+}
+
+.phone {
+  width: min(100%, 420px);
+  min-height: min(850px, calc(100dvh - 40px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 32px;
+  background: linear-gradient(165deg, #18253a, #0f1929);
+  box-shadow: 0 28px 80px rgba(0,0,0,.42);
+}
+
+.top-glow {
+  height: 8px;
+  background: linear-gradient(90deg,#526fff,#8a77ff,#4cbfce);
+}
+
+.content {
+  padding: 35px 27px 25px;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 38px;
+}
+
+.brand-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg,#7894ff,#7666e9);
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.brand-name {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.brand-sub {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.intro {
+  margin-bottom: 27px;
+}
+
+.intro h1 {
+  font-size: 29px;
+  margin: 0 0 7px;
+  font-weight: 800;
+}
+
+.intro p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+form {
+  display: grid;
+  gap: 18px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #e3eafa;
+}
+
+.input-box {
+  position: relative;
+}
+
+input[type="text"],
+input[type="password"] {
+  width: 100%;
+  height: 54px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--field);
+  color: var(--text);
+  padding: 0 15px;
+  outline: none;
+  font-size: 14px;
+  transition: .2s;
+}
+
+input::placeholder {
+  color: #8190a8;
+}
+
+input:focus-visible {
+  border-color: #b5c4ff;
+  box-shadow: 0 0 0 3px rgba(137,161,255,.18);
+}
+
+.field.invalid input {
+  border-color: var(--danger);
+}
+
+.field-error {
+  display: none;
+  color: #ff9aa4;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.field.invalid .field-error {
+  display: block;
+}
+
+.password-input {
+  padding-left: 72px !important;
+}
+
+.show-btn {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: #b9c7df;
+  padding: 8px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #c5d0e1;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.remember input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--primary);
+}
+
+.text-link {
+  color: #a9baff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+}
+
+.primary {
+  height: 55px;
+  border: 0;
+  border-radius: 15px;
+  color: white;
+  font-size: 15px;
+  font-weight: 800;
+  background: linear-gradient(105deg,#6385ff,#8171f1);
+  cursor: pointer;
+  box-shadow: 0 11px 25px rgba(89,115,235,.23);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: .2s;
+}
+
+.primary:hover {
+  filter: brightness(1.08);
+}
+
+.primary:disabled {
+  opacity: .72;
+  cursor: wait;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255,255,255,.35);
+  border-top-color: white;
+  border-radius: 50%;
+  display: none;
+  animation: spin .7s linear infinite;
+}
+
+.primary.loading .spinner {
+  display: block;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.status {
+  display: none;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 13px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.status.show {
+  display: flex;
+}
+
+.status.error {
+  color: #ffc0c6;
+  background: rgba(255,120,133,.09);
+  border: 1px solid rgba(255,120,133,.24);
+}
+
+.status.success {
+  color: #a8f2d2;
+  background: rgba(84,214,162,.09);
+  border: 1px solid rgba(84,214,162,.25);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: #8190a8;
+  font-size: 11px;
+  margin: 25px 0 18px;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  height: 1px;
+  background: #2b3a51;
+  flex: 1;
+}
+
+.signup {
+  text-align: center;
+  color: #aab6c9;
+  font-size: 13px;
+  margin: 0;
+}
+
+.footer {
+  margin-top: auto;
+  padding-top: 30px;
+  text-align: center;
+  color: #77869d;
+  font-size: 11px;
+}
+
+/* Success State */
+
+.success-view {
+  display: none;
+  text-align: center;
+  padding-top: 34px;
+}
+
+.success-view.show {
+  display: block;
+}
+
+.success-mark {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(84,214,162,.13);
+  border: 1px solid rgba(84,214,162,.38);
+  color: var(--success);
+  font-size: 37px;
+}
+
+.success-view h2 {
+  font-size: 24px;
+  margin: 0 0 8px;
+}
+
+.success-view p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.success-view .primary {
+  width: 100%;
+}
+
+/* Mobile */
+
+@media(max-width: 390px) {
+  body {
+    padding: 0;
+  }
+
+  .phone {
+    width: 100%;
+    min-height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .content {
+    padding: 27px 23px 22px;
+  }
+
+  .brand {
+    margin-bottom: 31px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="phone" aria-label="شاشة تسجيل الدخول">
+
+  <div class="top-glow"></div>
+
+  <div class="content">
+
+    <!-- Brand -->
+    <header class="brand">
+      <div class="brand-icon" aria-hidden="true">ن</div>
+      <div>
+        <div class="brand-name">نقطة بداية</div>
+        <div class="brand-sub">مساحتك، تبدأ من هنا</div>
+      </div>
+    </header>
+
+    <!-- Login Screen -->
+    <section id="loginView">
+
+      <div class="intro">
+        <h1>مرحباً بعودتك</h1>
+        <p>سجّل الدخول للمتابعة إلى حسابك.</p>
+      </div>
+
+      <form id="loginForm" novalidate>
+
+        <!-- Identity -->
+        <div class="field" id="identityField">
+
+          <label for="identity">
+            رقم الهاتف أو البريد الإلكتروني
+          </label>
+
+          <div class="input-box">
+            <input
+              id="identity"
+              name="identity"
+              type="text"
+              autocomplete="username"
+              placeholder="أدخل رقم الهاتف أو البريد الإلكتروني"
+              aria-describedby="identityError"
+              aria-invalid="false"
+              required
+            >
+          </div>
+
+          <span
+            class="field-error"
+            id="identityError"
+            role="alert">
+          </span>
+
+        </div>
+
+        <!-- Password -->
+        <div class="field" id="passwordField">
+
+          <label for="password">كلمة المرور</label>
+
+          <div class="input-box">
+
+            <input
+              class="password-input"
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              placeholder="أدخل كلمة المرور"
+              aria-describedby="passwordError"
+              aria-invalid="false"
+              required
+            >
+
+            <button
+              class="show-btn"
+              type="button"
+              id="togglePassword"
+              aria-label="إظهار كلمة المرور"
+              aria-pressed="false">
+              إظهار
+            </button>
+
+          </div>
+
+          <span
+            class="field-error"
+            id="passwordError"
+            role="alert">
+          </span>
+
+        </div>
+
+        <!-- Remember / Forgot -->
+        <div class="options">
+
+          <label class="remember" for="remember">
+            <input
+              id="remember"
+              type="checkbox"
+              name="remember">
+            <span>تذكرني</span>
+          </label>
+
+          <a class="text-link" href="#" id="forgotLink">
+            نسيت كلمة المرور؟
+          </a>
+
+        </div>
+
+        <!-- Server / General Error -->
+        <div
+          class="status"
+          id="formStatus"
+          role="status"
+          aria-live="polite">
+
+          <span id="statusIcon" aria-hidden="true"></span>
+          <span id="statusText"></span>
+
+        </div>
+
+        <!-- Submit -->
+        <button
+          class="primary"
+          id="loginButton"
+          type="submit">
+
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="buttonText">تسجيل الدخول</span>
+
+        </button>
+
+      </form>
+
+      <div class="divider">أو</div>
+
+      <p class="signup">
+        ليس لديك حساب؟
+        <a class="text-link" href="#" id="signupLink">
+          إنشاء حساب جديد
+        </a>
+      </p>
+
+    </section>
+
+    <!-- Success State -->
+    <section
+      class="success-view"
+      id="successView"
+      aria-live="polite">
+
+      <div class="success-mark" aria-hidden="true">✓</div>
+
+      <h2>تم تسجيل الدخول بنجاح</h2>
+
+      <p>
+        أهلاً بعودتك! تم التحقق من بياناتك بنجاح.
+        يمكنك الآن المتابعة إلى الصفحة الرئيسية.
+      </p>
+
+      <button
+        class="primary"
+        id="continueButton"
+        type="button">
+        المتابعة
+      </button>
+
+    </section>
+
+    <footer class="footer">
+      آمن • بسيط • في خدمتك
+    </footer>
+
+  </div>
+</main>
+
+<script>
+(() => {
+
+  const form = document.getElementById('loginForm');
+
+  const identity = document.getElementById('identity');
+  const password = document.getElementById('password');
+
+  const loginButton = document.getElementById('loginButton');
+  const buttonText = document.getElementById('buttonText');
+
+  const status = document.getElementById('formStatus');
+  const statusIcon = document.getElementById('statusIcon');
+  const statusText = document.getElementById('statusText');
+
+  const loginView = document.getElementById('loginView');
+  const successView = document.getElementById('successView');
+
+  // Validation patterns
+
+  const emailPattern =
+    /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  const phonePattern =
+    /^\+?[0-9٠-٩۰-۹][0-9٠-٩۰-۹\s().-]{6,18}$/;
+
+
+  // Field validation
+
+  function setFieldError(fieldId, input, message) {
+
+    const field = document.getElementById(fieldId);
+
+    const error = document.getElementById(
+      input.id + 'Error'
+    );
+
+    field.classList.toggle(
+      'invalid',
+      Boolean(message)
+    );
+
+    input.setAttribute(
+      'aria-invalid',
+      message ? 'true' : 'false'
+    );
+
+    error.textContent = message || '';
+
+  }
+
+
+  // Validate email or phone
+
+  function validateIdentity() {
+
+    const value = identity.value.trim();
+
+    let error = '';
+
+    if (!value) {
+
+      error =
+        'يرجى إدخال رقم الهاتف أو البريد الإلكتروني.';
+
+    } else if (value.includes('@') &&
+               !emailPattern.test(value)) {
+
+      error =
+        'صيغة البريد الإلكتروني غير صحيحة. تحقق من الاسم وعلامة @ واسم النطاق.';
+
+    } else if (!value.includes('@') &&
+               !phonePattern.test(value)) {
+
+      error =
+        'رقم الهاتف غير صالح. أدخل الرقم مع رمز الدولة عند الحاجة.';
+
+    }
+
+    setFieldError(
+      'identityField',
+      identity,
+      error
+    );
+
+    return !error;
+
+  }
+
+
+  // Validate password
+
+  function validatePassword() {
+
+    const error = password.value.length === 0
+      ? 'يرجى إدخال كلمة المرور.'
+      : '';
+
+    setFieldError(
+      'passwordField',
+      password,
+      error
+    );
+
+    return !error;
+
+  }
+
+
+  // Status messages
+
+  function showStatus(type, text) {
+
+    status.className = 'status show ' + type;
+
+    statusIcon.textContent =
+      type === 'success' ? '✓' : '!';
+
+    statusText.textContent = text;
+
+  }
+
+
+  function clearStatus() {
+
+    status.className = 'status';
+
+    statusText.textContent = '';
+
+    statusIcon.textContent = '';
+
+  }
+
+
+  // Live validation
+
+  identity.addEventListener('blur', validateIdentity);
+
+  password.addEventListener('blur', validatePassword);
+
+
+  identity.addEventListener('input', () => {
+
+    if (identity.getAttribute('aria-invalid') === 'true') {
+      validateIdentity();
+    }
+
+    clearStatus();
+
+  });
+
+
+  password.addEventListener('input', () => {
+
+    if (password.getAttribute('aria-invalid') === 'true') {
+      validatePassword();
+    }
+
+    clearStatus();
+
+  });
+
+
+  // Show / Hide password
+
+  document
+    .getElementById('togglePassword')
+    .addEventListener('click', event => {
+
+      const button = event.currentTarget;
+
+      const isVisible = password.type === 'text';
+
+      password.type = isVisible
+        ? 'password'
+        : 'text';
+
+      button.textContent = isVisible
+        ? 'إظهار'
+        : 'إخفاء';
+
+      button.setAttribute(
+        'aria-label',
+        isVisible
+          ? 'إظهار كلمة المرور'
+          : 'إخفاء كلمة المرور'
+      );
+
+      button.setAttribute(
+        'aria-pressed',
+        String(!isVisible)
+      );
+
+    });
+
+
+  // Submit login
+
+  form.addEventListener('submit', event => {
+
+    event.preventDefault();
+
+    clearStatus();
+
+    const identityValid = validateIdentity();
+
+    const passwordValid = validatePassword();
+
+    // Local validation errors
+
+    if (!identityValid || !passwordValid) {
+
+      const firstInvalid =
+        document.querySelector('[aria-invalid="true"]');
+
+      if (firstInvalid) {
+        firstInvalid.focus();
+      }
+
+      return;
+
+    }
+
+
+    // Loading state
+
+    loginButton.disabled = true;
+
+    loginButton.classList.add('loading');
+
+    buttonText.textContent = 'جارٍ تسجيل الدخول...';
+
+    identity.readOnly = true;
+
+    password.readOnly = true;
+
+
+    /*
+      DEMO ONLY
+
+      Replace this simulated response with your
+      real authentication API.
+
+      Never authenticate users using frontend
+      validation alone.
+    */
+
+    window.setTimeout(() => {
+
+      loginButton.disabled = false;
+
+      loginButton.classList.remove('loading');
+
+      buttonText.textContent = 'تسجيل الدخول';
+
+      identity.readOnly = false;
+
+      password.readOnly = false;
+
+
+      // Success state (simulated)
+
+      loginView.style.display = 'none';
+
+      successView.classList.add('show');
+
+      document.getElementById('continueButton').focus();
+
+    }, 1100);
+
+  });
+
+
+  // Continue after success
+
+  document
+    .getElementById('continueButton')
+    .addEventListener('click', () => {
+
+      alert(
+        'هذه معاينة للتصميم فقط. اربط الزر بالصفحة الرئيسية في التطبيق الفعلي.'
+      );
+
+    });
+
+
+  // Forgot password
+
+  document
+    .getElementById('forgotLink')
+    .addEventListener('click', event => {
+
+      event.preventDefault();
+
+      showStatus(
+        'error',
+        'معاينة فقط: اربط هذا الخيار بشاشة استعادة كلمة المرور.'
+      );
+
+    });
+
+
+  // Create account
+
+  document
+    .getElementById('signupLink')
+    .addEventListener('click', event => {
+
+      event.preventDefault();
+
+      showStatus(
+        'error',
+        'معاينة فقط: اربط هذا الخيار بشاشة إنشاء حساب جديد.'
+      );
+
+    });
+
+
+  // Simulate server error for testing
+
+  window.showLoginServerError = (
+    message = 'تعذر الاتصال بالخادم. تحقق من اتصالك بالإنترنت ثم حاول مجدداً.'
+  ) => {
+
+    loginView.style.display = '';
+
+    successView.classList.remove('show');
+
+    showStatus('error', message);
+
+  };
+
+})();
+</script>
+
+</body>
+</html>

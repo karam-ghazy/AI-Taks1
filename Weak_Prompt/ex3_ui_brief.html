@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إنشاء حساب جديد</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --bg: #090d1b;
+      --panel: rgba(18, 25, 48, .88);
+      --panel-border: rgba(255,255,255,.09);
+      --text: #f4f6ff;
+      --muted: #929bb5;
+      --field: #10182e;
+      --field-border: #293451;
+      --primary: #7967ff;
+      --primary-2: #9b70ff;
+      --danger: #ff6b7a;
+      --success: #4ed6a0;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Cairo', sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 14% 18%, rgba(105, 82, 255, .20), transparent 28%),
+        radial-gradient(circle at 88% 82%, rgba(36, 160, 202, .13), transparent 30%),
+        var(--bg);
+      display: grid;
+      place-items: center;
+      padding: 32px 18px;
+    }
+
+    .layout {
+      width: min(100%, 1040px);
+      min-height: 650px;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      direction: ltr;
+      border: 1px solid var(--panel-border);
+      border-radius: 28px;
+      overflow: hidden;
+      background: var(--panel);
+      box-shadow: 0 30px 90px rgba(0,0,0,.42);
+      backdrop-filter: blur(18px);
+    }
+
+    .visual {
+      position: relative;
+      padding: 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      direction: rtl;
+      background:
+        linear-gradient(145deg, rgba(115, 91, 255, .92), rgba(49, 73, 161, .94) 55%, rgba(20, 39, 83, .98));
+    }
+
+    .visual::before, .visual::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .visual::before { width: 430px; height: 430px; top: 100px; left: -190px; }
+    .visual::after { width: 300px; height: 300px; top: 165px; left: -125px; }
+
+    .brand, .visual-copy, .visual-footer { position: relative; z-index: 1; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 19px; }
+    .brand-mark {
+      width: 42px; height: 42px; border-radius: 14px;
+      display: grid; place-items: center;
+      background: rgba(255,255,255,.18);
+      border: 1px solid rgba(255,255,255,.22);
+      font-size: 22px;
+    }
+    .visual-copy { max-width: 390px; }
+    .visual-copy .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .4px;
+      padding: 7px 13px;
+      border: 1px solid rgba(255,255,255,.25);
+      background: rgba(255,255,255,.10);
+      border-radius: 30px;
+      margin-bottom: 18px;
+    }
+    .visual-copy h1 { font-size: clamp(29px, 4vw, 43px); line-height: 1.45; margin: 0 0 14px; }
+    .visual-copy p { color: rgba(255,255,255,.78); line-height: 2; margin: 0; font-size: 14px; }
+    .visual-footer { color: rgba(255,255,255,.62); font-size: 12px; }
+
+    .form-side {
+      direction: rtl;
+      padding: 46px clamp(25px, 5vw, 58px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .mobile-brand { display: none; }
+    .form-heading { margin-bottom: 27px; }
+    .form-heading h2 { font-size: 28px; margin: 0 0 5px; font-weight: 800; }
+    .form-heading p { margin: 0; color: var(--muted); font-size: 13px; }
+
+    form { display: grid; gap: 15px; }
+    .field { display: grid; gap: 7px; }
+    label { font-size: 12px; color: #d8def1; font-weight: 700; }
+    .input-wrap { position: relative; }
+    input {
+      width: 100%;
+      height: 49px;
+      border: 1px solid var(--field-border);
+      background: var(--field);
+      border-radius: 12px;
+      padding: 0 15px;
+      color: var(--text);
+      font: inherit;
+      font-size: 13px;
+      outline: none;
+      transition: border .2s, box-shadow .2s;
+    }
+    input::placeholder { color: #68738f; }
+    input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(121,103,255,.14); }
+    .toggle-password {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: transparent;
+      color: #929bb5;
+      cursor: pointer;
+      font: inherit;
+      font-size: 11px;
+      padding: 5px;
+    }
+    .hint { color: var(--muted); font-size: 10px; margin-top: -2px; }
+    .row-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .terms {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.8;
+      margin: 1px 0 2px;
+    }
+    .terms input { width: 15px; height: 15px; margin: 3px 0 0; accent-color: var(--primary); flex: 0 0 auto; }
+    .terms a, .login a { color: #a99cff; text-decoration: none; }
+    .terms a:hover, .login a:hover { text-decoration: underline; }
+
+    .submit-btn {
+      height: 51px;
+      border: 0;
+      border-radius: 13px;
+      color: white;
+      font: inherit;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      background: linear-gradient(100deg, var(--primary), var(--primary-2));
+      box-shadow: 0 10px 24px rgba(121,103,255,.25);
+      transition: transform .2s, filter .2s;
+    }
+    .submit-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .submit-btn:active { transform: translateY(0); }
+    .login { text-align: center; color: var(--muted); font-size: 12px; margin: 18px 0 0; }
+    .message { display: none; padding: 10px 12px; border-radius: 10px; font-size: 12px; }
+    .message.error { display: block; color: #ffb4bd; background: rgba(255,107,122,.10); border: 1px solid rgba(255,107,122,.25); }
+    .message.success { display: block; color: #9af0cb; background: rgba(78,214,160,.10); border: 1px solid rgba(78,214,160,.25); }
+
+    @media (max-width: 760px) {
+      body { padding: 15px; }
+      .layout { grid-template-columns: 1fr; min-height: auto; max-width: 500px; border-radius: 22px; }
+      .visual { display: none; }
+      .form-side { padding: 30px 24px 34px; }
+      .mobile-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 27px; font-weight: 800; }
+      .mobile-brand .brand-mark { background: rgba(121,103,255,.18); border-color: rgba(121,103,255,.3); }
+      .form-heading h2 { font-size: 25px; }
+    }
+    @media (max-width: 390px) {
+      .row-fields { grid-template-columns: 1fr; gap: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="layout">
+    <aside class="visual">
+      <div class="brand"><span class="brand-mark">✦</span><span>مساحتك الرقمية</span></div>
+      <div class="visual-copy">
+        <span class="eyebrow">ابدأ رحلتك اليوم</span>
+        <h1>كل بداية جديدة<br>تحتاج خطوة واحدة.</h1>
+        <p>أنشئ حسابك الآن واستمتع بتجربة بسيطة، منظمة، ومصممة لتسهّل عليك الوصول إلى ما تحتاجه.</p>
+      </div>
+      <div class="visual-footer">© 2026 — جميع الحقوق محفوظة</div>
+    </aside>
+
+    <section class="form-side">
+      <div class="mobile-brand"><span class="brand-mark">✦</span><span>مساحتك الرقمية</span></div>
+      <header class="form-heading">
+        <h2>إنشاء حساب جديد</h2>
+        <p>أدخل بياناتك للبدء — لن يستغرق الأمر أكثر من دقيقة.</p>
+      </header>
+
+      <form id="registerForm" novalidate>
+        <div class="field">
+          <label for="fullName">الاسم الكامل</label>
+          <input id="fullName" name="fullName" type="text" placeholder="مثال: أحمد محمد" autocomplete="name" required />
+        </div>
+
+        <div class="field">
+          <label for="email">البريد الإلكتروني</label>
+          <input id="email" name="email" type="email" placeholder="name@example.com" autocomplete="email" dir="ltr" required />
+        </div>
+
+        <div class="row-fields">
+          <div class="field">
+            <label for="password">كلمة المرور</label>
+            <div class="input-wrap">
+              <input id="password" name="password" type="password" placeholder="8 أحرف على الأقل" autocomplete="new-password" required />
+              <button class="toggle-password" type="button" data-target="password">إظهار</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="confirmPassword">تأكيد كلمة المرور</label>
+            <div class="input-wrap">
+              <input id="confirmPassword" name="confirmPassword" type="password" placeholder="أعد كتابة كلمة المرور" autocomplete="new-password" required />
+              <button class="toggle-password" type="button" data-target="confirmPassword">إظهار</button>
+            </div>
+          </div>
+        </div>
+        <div class="hint">استخدم 8 أحرف على الأقل، ويفضّل الجمع بين الحروف والأرقام.</div>
+
+        <label class="terms">
+          <input id="terms" type="checkbox" />
+          <span>أوافق على <a href="#" onclick="return false">الشروط والأحكام</a> و<a href="#" onclick="return false">سياسة الخصوصية</a>.</span>
+        </label>
+
+        <div id="formMessage" class="message" role="status" aria-live="polite"></div>
+        <button class="submit-btn" type="submit">إنشاء الحساب</button>
+      </form>
+
+      <p class="login">لديك حساب بالفعل؟ <a href="#" onclick="return false">تسجيل الدخول</a></p>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('registerForm');
+    const message = document.getElementById('formMessage');
+
+    document.querySelectorAll('.toggle-password').forEach(button => {
+      button.addEventListener('click', () => {
+        const input = document.getElementById(button.dataset.target);
+        const showing = input.type === 'text';
+        input.type = showing ? 'password' : 'text';
+        button.textContent = showing ? 'إظهار' : 'إخفاء';
+      });
+    });
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      message.className = 'message';
+      message.textContent = '';
+
+      const name = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const terms = document.getElementById('terms').checked;
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      let error = '';
+      if (name.length < 3) error = 'يرجى إدخال اسم كامل صحيح (3 أحرف على الأقل).';
+      else if (!emailPattern.test(email)) error = 'صيغة البريد الإلكتروني غير صحيحة.';
+      else if (password.length < 8) error = 'كلمة المرور يجب أن تتكون من 8 أحرف على الأقل.';
+      else if (password !== confirmPassword) error = 'كلمتا المرور غير متطابقتين.';
+      else if (!terms) error = 'يجب الموافقة على الشروط والأحكام للمتابعة.';
+
+      if (error) {
+        message.textContent = error;
+        message.classList.add('error');
+        return;
+      }
+
+      message.textContent = 'تم التحقق من البيانات بنجاح. اربط النموذج الآن بالـ Backend لإنشاء الحساب فعلياً.';
+      message.classList.add('success');
+    });
+  </script>
+</body>
+</html>
